@@ -11,7 +11,7 @@ def get_user_by_id(db: Session, user_id: int) -> User:
 
 def register_user(db: Session, phone: str, code: str, password: str) -> User:
     # 验证码校验
-    if not verify_code(phone, code):
+    if not verify_code(db,phone, code):
         raise ValueError("验证码错误或已过期")
     
     # 检查手机号是否已注册
